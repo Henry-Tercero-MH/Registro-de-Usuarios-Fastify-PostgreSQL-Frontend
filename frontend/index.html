@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🛍️ Gestión de Productos</h1>
+            <p>Sistema de registro y administración de productos</p>
+        </header>
+
+        <!-- Formulario para agregar productos -->
+        <section class="form-section">
+            <h2>➕ Agregar Nuevo Producto</h2>
+            <form id="product-form" class="product-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre del Producto *</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Ej: Laptop HP Pavilion">
+                    </div>
+                    <div class="form-group">
+                        <label for="precio">Precio *</label>
+                        <input type="number" id="precio" name="precio" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <span id="btn-text">Agregar Producto</span>
+                        <span id="btn-loader" class="loader" style="display: none;"></span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tabla de productos -->
+        <section class="products-section">
+            <div class="section-header">
+                <h2>📦 Lista de Productos</h2>
+                <span id="product-count" class="count-badge">0 productos</span>
+            </div>
+
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Cargando productos...</p>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;">
+                <p>❌ Error al cargar los productos</p>
+                <button onclick="loadProducts()" class="btn btn-primary">Reintentar</button>
+            </div>
+
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <p>📭 No hay productos registrados</p>
+                <p>Agrega tu primer producto usando el formulario de arriba</p>
+            </div>
+
+            <table id="products-table" class="products-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="products-tbody">
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div id="confirm-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>⚠️ Confirmar Eliminación</h3>
+            <p id="confirm-message">¿Estás seguro de que deseas eliminar este producto?</p>
+            <div class="modal-actions">
+                <button id="confirm-delete" class="btn btn-danger">Eliminar</button>
+                <button id="cancel-delete" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

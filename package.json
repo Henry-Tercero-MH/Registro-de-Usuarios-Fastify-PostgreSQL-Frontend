@@ -1,0 +1,13 @@
+{
+  "name": "registro-productos-app",
+  "version": "1.0.0",
+  "description": "Aplicación web completa para registro de productos con Fastify y PostgreSQL",
+  "scripts": {
+    "dev": "docker-compose up --build",
+    "stop": "docker-compose down",
+    "clean": "docker-compose down -v --remove-orphans"
+  },
+  "keywords": ["fastify", "postgresql", "docker", "web-app"],
+  "author": "Curso Desarrollo Web",
+  "license": "MIT"
+}
